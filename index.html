@@ -13,7 +13,6 @@ body{margin:0;font:500 16px/1.45 var(--f1);color:var(--ink);min-height:100dvh;di
  background:var(--orn) 0 0/340px 340px,radial-gradient(900px 520px at 4% -4%,rgba(46,139,255,.26),transparent 62%),radial-gradient(820px 520px at 100% 2%,rgba(10,79,214,.18),transparent 60%),radial-gradient(700px 480px at 50% 110%,rgba(46,139,255,.2),transparent 60%),linear-gradient(180deg,#f9fbff,#e8f0ff);background-attachment:fixed}
 button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;font:700 15px var(--f1);cursor:pointer;min-height:46px;transition:transform .15s,filter .15s,box-shadow .15s;box-shadow:0 6px 16px rgba(10,79,214,.22)}
 button:hover{filter:brightness(1.06);transform:translateY(-1px)}button:active{transform:scale(.97)}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
 button.g{background:#fff;color:var(--b1);border:1.5px solid var(--line);box-shadow:none}button.r{background:linear-gradient(135deg,#c81e1e,#ef4444)}button.k{background:linear-gradient(135deg,#047857,#10b981)}button.v{background:linear-gradient(135deg,#6d28d9,#8b5cf6)}button.s{padding:7px 13px;min-height:38px;font-size:13.5px}
 input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:500 16px var(--f1);background:#fff;color:var(--ink)}
 input:focus,select:focus{outline:0;border-color:var(--b2);box-shadow:0 0 0 4px rgba(46,139,255,.16)}
@@ -59,7 +58,7 @@ h1,h2,h3,h4{font-family:var(--f2);letter-spacing:-.01em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
 .card{--c:var(--ok);--bgc:#fff;position:relative;overflow:hidden;background:var(--bgc);border:2px solid var(--c);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--sh)}
 .card::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:2px solid var(--c);opacity:.12;box-shadow:0 0 0 18px rgba(255,255,255,0),0 0 0 19px var(--c)}
-.card.active{--c:var(--b1)}.card.w{--c:var(--w);--bgc:var(--wb)}.card.u{--c:var(--u);--bgc:var(--ub);animation:pl2 1.1s infinite}.card.x{--c:var(--x);--bgc:var(--xb);animation:pl2 .7s infinite}.card.clean{--c:var(--cl);--bgc:var(--clb)}.card.ready{--bgc:var(--okb)}.card.locked{--c:var(--w);--bgc:#fffbeb}
+.card.active{--c:var(--b1)}.card.w{--c:var(--w);--bgc:var(--wb)}.card.u{--c:var(--u);--bgc:var(--ub);animation:pl2 1.1s infinite}.card.x{--c:var(--x);--bgc:var(--xb);animation:pl2 .7s infinite}.card.clean{--c:var(--cl);--bgc:var(--clb)}.card.ready{--bgc:var(--okb)}.card.locked{--c:var(--w);--bgc:#fffbeb}.card.prep{--c:var(--b2);--bgc:#f0f7ff}
 .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
 .nm{display:flex;align-items:center;gap:12px}.nm h3{margin:0;font-size:21px;line-height:1.1}
 .num{width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 21px var(--f2);flex:0 0 auto}
@@ -68,9 +67,9 @@ h1,h2,h3,h4{font-family:var(--f2);letter-spacing:-.01em}
 .pb{height:9px;background:rgba(10,79,214,.12);border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--c);transition:width 1s linear;border-radius:9px}
 .ln{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15.5px;position:relative;z-index:1}.ln b{font-size:17px}
 .ok,.no,.part{font-size:13px;font-weight:800;border-radius:10px;padding:5px 11px;white-space:nowrap}.ok{background:#d1fae5;color:#065f46}.no{background:#fee2e2;color:#991b1b}.part{background:#fef3c7;color:#92400e}
-.idle{font:700 18px var(--f1);color:var(--c);padding:14px 0 8px;position:relative;z-index:1}
+.idle{font:700 18px var(--f1);color:var(--c);padding:10px 0 6px;position:relative;z-index:1}
 .nx{background:rgba(255,255,255,.92);border:1.5px dashed var(--b2);border-radius:14px;padding:11px 13px;font-size:14.5px;display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
-.nx.go{border:2px solid var(--ok);background:#fff}.nx.lock{border:2px solid var(--w);background:#fffdf2}
+.nx.go{border:2px solid var(--ok);background:#fff}.nx.lock{border:2px solid var(--w);background:#fffdf2}.nx.prep{border:2px solid var(--b2);background:#fff}
 .nx .nb{font-size:11.5px;font-weight:800;color:var(--b1);text-transform:uppercase;letter-spacing:.06em}.nx.lock .nb{color:#b45309}
 .wa{color:#0b7a4f;font-weight:700;text-decoration:none;font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;position:relative;z-index:1}.row button{flex:1}.row button.k{order:-1;flex:1 1 100%}
@@ -99,15 +98,15 @@ dialog h3{margin:0 0 4px;font-size:21px}dialog label{display:block;margin:12px 0
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.chips button{min-height:38px;padding:6px 14px;font-size:14px;background:var(--b3);color:var(--b1);box-shadow:none}.chips button.full{background:#f1f3f8;color:#a0aabd;text-decoration:line-through}
 /* ALERT, SOFT BOOKING POPUP & TOAST */
-#alerts{position:fixed;top:calc(84px + env(safe-area-inset-top,0));left:50%;transform:translateX(-50%);width:min(620px,94vw);z-index:80;display:flex;flex-direction:column;gap:10px}
+#alerts{position:fixed;top:calc(84px + env(safe-area-inset-top,0));left:50%;transform:translateX(-50%);width:min(620px,94vw);z-index:85;display:flex;flex-direction:column;gap:10px}
 .al{border-radius:20px;padding:18px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 18px 50px rgba(0,0,0,.4);font-size:16px}
 .al b{font-size:20px}.al.w{background:var(--w)}.al.u{background:var(--u);animation:pl2 .9s infinite}.al.x{background:var(--x);animation:pl2 .6s infinite}.al.x b{font-size:25px}
 .al button{background:#fff;color:var(--ink);box-shadow:none}.al button.r{background:#0a1a3a;color:#fff}
-#soft-pop{position:fixed;right:22px;bottom:98px;width:min(350px,92vw);z-index:70;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.spop{pointer-events:auto;background:rgba(255,255,255,.97);border:1.5px solid var(--b2);border-left:5px solid var(--w);border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px rgba(10,79,214,.2);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13.5px}
+#soft-pop{position:fixed;right:22px;bottom:98px;width:min(350px,92vw);z-index:80;display:flex;flex-direction:column;gap:8px}
+.spop{background:rgba(255,255,255,.98);border:1.5px solid var(--b2);border-left:5px solid var(--w);border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px rgba(10,79,214,.22);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:13.5px}
 .spop b{display:block;font-size:14px;color:var(--ink)}
-.spop button{min-height:30px;padding:3px 9px;font-size:12px;border-radius:8px;box-shadow:none}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;display:none;z-index:90;font-weight:600;max-width:90vw}
+.spop button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:8px;box-shadow:none;flex:0 0 auto}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;display:none;z-index:95;font-weight:600;max-width:90vw}
 .fab{position:fixed;right:28px;bottom:calc(26px + env(safe-area-inset-bottom,0));z-index:40;font-size:17px;padding:16px 26px;min-height:58px;border-radius:99px;box-shadow:0 14px 34px rgba(10,79,214,.45)}
 footer{text-align:center;padding:16px;color:var(--mut);font-size:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0))}footer b{color:var(--b1)}
 /* LOGIN */
@@ -129,7 +128,6 @@ const LOGIN_DOMAIN='';
 const CLOSE_MIN=23*60,DUR=120,BUF=10,WALKIN=60; // tutup 23.00 · 1 sesi ±2 jam · jeda bersih 10 mnt
 const BOOK_LOCK_MS=45*60*1000; // kunci room 45 menit sebelum jadwal booking
 const BOOK_WARN_MS=30*60*1000; // pop-up halus mulai 30 menit sebelum jadwal booking
-// Harga standar: Room 1,3,5,6 = 55rb · Room 2,4 = 50rb · Room VIP = 65rb · Super VIP = 80rb
 const stdPrice=n=>{n=String(n).toLowerCase();if(/super\s*vip/.test(n))return 80000;if(/\bvip\b/.test(n))return 65000;const m=n.match(/room\s*(\d+)/);if(!m)return null;return [2,4].includes(+m[1])?50000:[1,3,5,6].includes(+m[1])?55000:null};
 const roomTier=n=>{n=String(n||'').toLowerCase();if(/super\s*vip/.test(n))return 'super_vip';if(/\bvip\b/.test(n))return 'vip';return 'regular'};
 
@@ -140,7 +138,7 @@ const hm=d=>new Date(d).toLocaleTimeString('id-ID',TZ).replace(':','.');
 const wibMin=d=>{const [h,m]=new Date(d).toLocaleTimeString('en-GB',TZ).split(':');return +h*60+ +m};
 const iso=ms=>new Date(ms).toISOString();
 
-// REVISI 5: Pembulatan waktu mulai ke kelipatan 5 menit berikutnya (misal 12.32 -> 12.35)
+// Pembulatan waktu mulai ke kelipatan 5 menit berikutnya (misal 12.32 -> 12.35)
 function ceil5Min(ms){
   const d=new Date(ms);
   d.setSeconds(0,0);
@@ -169,23 +167,37 @@ function sound(lv){if(!audioOn||!unlocked)return;
 function speak(t){if(!audioOn||!unlocked||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.95;speechSynthesis.speak(u)}
 
 // ===== DATA (Supabase / DEMO) =====
+// Status session: start_at == null berarti SUDAH DIINPUT KASIR LANTAI 1 (siap dimulai), menunggu petugas Lantai 2 menekan MULAI
 const D={id:10,rooms:[...[1,2,3,4,5,6].map(i=>({id:i,name:'Room '+i,category:'Regular',price:stdPrice('Room '+i),status:'ready'})),{id:7,name:'Super VIP',category:'Super VIP',price:80000,status:'ready'}],sess:[],bk:[],q:[]};
 function demoRpc(f,a){const R=id=>D.rooms.find(r=>r.id==id),S=id=>D.sess.find(s=>s.id==id),n=Date.now();
- if(f=='start_session'){
+ if(f=='prepare_session'){
+  const r=R(a.p_room),b=a.p_bonus&&a.p_min>=180?30:0;
+  const priceTot=r.price*a.p_min/60;
+  D.sess.push({id:D.id++,room_id:r.id,customer:a.p_cust,arrived_at:iso(n),start_at:null,end_at:null,paid_min:a.p_min,bonus_min:b,limit_min:a.p_limit||null,price_snapshot:r.price,paid_amount:a.p_paid?Math.round(priceTot):0,stopped_at:null});
+  r.status='prep';
+ }
+ else if(f=='start_session'){
   const r=R(a.p_room),b=a.p_bonus&&a.p_min>=180?30:0;
   const st=a.p_start_at?new Date(a.p_start_at).getTime():ceil5Min(n);
-  D.sess.push({id:D.id++,room_id:r.id,customer:a.p_cust,arrived_at:iso(n),start_at:iso(st),end_at:iso(st+(a.p_min+b)*6e4),paid_min:a.p_min,bonus_min:b,limit_min:a.p_limit,price_snapshot:r.price,paid_amount:0,stopped_at:null});
+  D.sess.push({id:D.id++,room_id:r.id,customer:a.p_cust,arrived_at:iso(n),start_at:iso(st),end_at:iso(st+(a.p_min+b)*6e4),paid_min:a.p_min,bonus_min:b,limit_min:a.p_limit,price_snapshot:r.price,paid_amount:a.p_paid?Math.round(r.price*a.p_min/60):0,stopped_at:null});
+  r.status='active';
+ }
+ else if(f=='activate_session'){
+  const s=S(a.p_id),r=R(s.room_id);
+  const st=ceil5Min(n);
+  s.start_at=iso(st);
+  s.end_at=iso(st+(s.paid_min+(s.bonus_min||0))*6e4);
   r.status='active';
  }
  else if(f=='extend_session'){
   const s=S(a.p_id);
   if(a.p_bonus){s.bonus_min=(s.bonus_min||0)+a.p_min}
   else{s.paid_min+=a.p_min}
-  s.end_at=iso(new Date(s.end_at).getTime()+a.p_min*6e4);
+  if(s.end_at)s.end_at=iso(new Date(s.end_at).getTime()+a.p_min*6e4);
  }
  else if(f=='transfer_session'){
   const s=S(a.p_id),oldR=R(s.room_id),newR=R(a.p_new_room);
-  s.room_id=newR.id;oldR.status='cleaning';newR.status='active';
+  s.room_id=newR.id;oldR.status='cleaning';newR.status=s.start_at?'active':'prep';
   D.sess.push({id:D.id++,room_id:oldR.id,customer:'(Pindah ke '+newR.name+')',arrived_at:iso(n),start_at:iso(n),end_at:iso(n),paid_min:0,bonus_min:0,price_snapshot:oldR.price,paid_amount:0,stopped_at:iso(n)});
  }
  else if(f=='stop_session'){const s=S(a.p_id);s.stopped_at=iso(n);R(s.room_id).status='cleaning'}
@@ -201,9 +213,22 @@ function demoRpc(f,a){const R=id=>D.rooms.find(r=>r.id==id),S=id=>D.sess.find(s=
 
 async function rpc(f,a){
  if(DEMO){demoRpc(f,a);return null}
+ if(f=='prepare_session'){
+  const r=rooms.find(x=>x.id==a.p_room),b=a.p_bonus&&a.p_min>=180?30:0;
+  const e1=await sb.from('sessions').insert({room_id:r.id,customer:a.p_cust,arrived_at:iso(now()),start_at:null,end_at:null,paid_min:a.p_min,bonus_min:b,limit_min:a.p_limit||null,price_snapshot:r.price,paid_amount:a.p_paid?Math.round(r.price*a.p_min/60):0});
+  if(e1.error)return e1.error;
+  await sb.from('rooms').update({status:'prep'}).eq('id',r.id);return null;
+ }
+ if(f=='activate_session'){
+  const s=Object.values(sess).find(x=>x.id==a.p_id);if(!s)return {message:'Sesi tidak ditemukan'};
+  const st=ceil5Min(now()),end=st+(s.paid_min+(s.bonus_min||0))*6e4;
+  const e1=await sb.from('sessions').update({start_at:iso(st),end_at:iso(end)}).eq('id',a.p_id);
+  if(e1.error)return e1.error;
+  await sb.from('rooms').update({status:'active'}).eq('id',s.room_id);return null;
+ }
  if(f=='update_booking'){const {error}=await sb.from('bookings').update({name:a.p_name,phone:a.p_phone,notes:a.p_notes}).eq('id',a.p_id);return error}
  if(f=='update_queue'){const {error}=await sb.from('queue').update({name:a.p_name,phone:a.p_phone,table_no:a.p_table,notes:a.p_notes}).eq('id',a.p_id);return error}
- if(f=='transfer_session'){const s=sess[a.p_id];if(!s)return {message:'Sesi tidak ditemukan'};const e1=await sb.from('sessions').update({room_id:a.p_new_room}).eq('id',a.p_id);if(e1.error)return e1.error;await sb.from('rooms').update({status:'active'}).eq('id',a.p_new_room);await sb.from('rooms').update({status:'cleaning'}).eq('id',s.room_id);return null}
+ if(f=='transfer_session'){const s=Object.values(sess).find(x=>x.id==a.p_id);if(!s)return {message:'Sesi tidak ditemukan'};const e1=await sb.from('sessions').update({room_id:a.p_new_room}).eq('id',a.p_id);if(e1.error)return e1.error;await sb.from('rooms').update({status:s.start_at?'active':'prep'}).eq('id',a.p_new_room);await sb.from('rooms').update({status:'cleaning'}).eq('id',s.room_id);return null}
  const {error}=await sb.rpc(f,a);return error
 }
 async function run(f,a,quiet){const e=await rpc(f,a);if(e){toast(e.message||String(e));return false}if(!quiet)toast('Tersimpan');await load();return true}
@@ -246,7 +271,10 @@ function build(){
   const n=now(),iv={},out={};
   rooms.forEach(r=>{
     const s=sess[r.id],a=[];
-    if(s)a.push([n-1,new Date(s.end_at).getTime()+BUF*6e4]);
+    if(s){
+      const endEst=s.end_at?new Date(s.end_at).getTime():(n+(s.paid_min+(s.bonus_min||0))*6e4);
+      a.push([n-1,endEst+BUF*6e4]);
+    }
     else if(r.status=='cleaning'){const st=lastStop[r.id]?new Date(lastStop[r.id]).getTime():n;a.push([n-1,Math.max(n+12e4,st+BUF*6e4)])}
     iv[r.id]=a;
   });
@@ -265,7 +293,6 @@ function build(){
 }
 
 const nextFor=r=>Object.values(PL.out).filter(o=>o.r.id==r.id).sort((a,b)=>a.start-b.start);
-// REVISI 7: Cek apakah room terkunci karena ada booking dalam ≤ 45 menit ke depan
 function upcomingBookLock(r){
   const n=now();
   const b=bookings.filter(x=>actv(x)&&PL.out['b'+x.id]&&PL.out['b'+x.id].r.id==r.id)
@@ -291,39 +318,74 @@ const waA=(p,m,l)=>{const n=fmtPhone(p);return n?`<a class="wa" target="_blank" 
 const msgReady=n=>`Halo Kak ${n||''}, room di Jhonnia Karaoke & Resto sudah siap. Silakan datang ya.`;
 const msgBook=(n,t)=>`Halo Kak ${n||''}, konfirmasi reservasi di Jhonnia Karaoke & Resto jam ${hm(t)}. Terima kasih.`;
 
-// REVISI 4: Durasi 1 - 10 menit, selebihnya kelipatan 30 menit (30 mnt s/d 8 jam)
+// Durasi 1 - 10 menit, selebihnya kelipatan 30 menit (30 mnt s/d 8 jam)
 const durOpts=[
   ...[1,2,3,4,5,6,7,8,9,10].map(m=>[m,m+' menit']),
   ...[...Array(16)].map((_,i)=>{const m=(i+1)*30;return[m,m<60?'30 menit':(m/60).toString().replace('.',',')+' jam']})
 ];
 
-// ===== FORM UMUM =====
+// ===== FORM UMUM (dengan penutupan dialog yang andal) =====
+function closeDlg(){const d=$('#dlg');if(d&&d.open)d.close()}
 function form(title,fields,ok){const d=$('#dlg'),h=f=>`<label>${f.l}</label>${f.o?`<select id="f_${f.k}">${f.o.map(o=>`<option value="${o[0]}"${o[0]==f.v?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input id="f_${f.k}" type="${f.t||'text'}" ${f.min!==undefined?`min="${f.min}"`:''} ${f.step!==undefined?`step="${f.step}"`:''} value="${esc(f.v??'')}">`}`;
- d.innerHTML=`<h3>${title}</h3>`+fields.filter(f=>!f.g).map(h).join('')+(fields.some(f=>f.g)?`<details><summary>Opsi tambahan</summary>${fields.filter(f=>f.g).map(h).join('')}</details>`:'')+`<div class="row" style="margin-top:16px"><button id="ok">Simpan</button><button class="g" id="no">Batal</button></div>`;
- d.showModal();d.onkeydown=e=>{if(e.key=='Enter'&&e.target.tagName!='SUMMARY')$('#ok').click()};$('#no').onclick=()=>d.close();$('#ok').onclick=()=>{const v={};fields.forEach(f=>v[f.k]=$('#f_'+f.k).value);d.close();ok(v)}}
-function confirmDlg(t,m,y){const d=$('#dlg');d.innerHTML=`<h3>${t}</h3><p class="s" style="font-size:13.5px">${m}</p><div class="row" style="margin-top:14px"><button class="r" id="ok">Ya, lanjutkan</button><button class="g" id="no">Batal</button></div>`;d.showModal();$('#no').onclick=()=>d.close();$('#ok').onclick=()=>{d.close();y()}}
-const perm=()=>({pay:me.role!='lantai2',extend:me.role!='lantai1',stop:me.role!='lantai1',ready:me.role!='lantai1',sum:me.role=='manager'});
+ d.innerHTML=`<div class="dh"><h3>${title}</h3><button type="button" class="g s" id="x_top">✕</button></div>`+fields.filter(f=>!f.g).map(h).join('')+(fields.some(f=>f.g)?`<details><summary>Opsi tambahan</summary>${fields.filter(f=>f.g).map(h).join('')}</details>`:'')+`<div class="row" style="margin-top:16px"><button type="button" id="ok">Simpan</button><button type="button" class="g" id="no">Batal</button></div>`;
+ d.showModal();
+ d.onkeydown=e=>{if(e.key=='Escape')closeDlg();if(e.key=='Enter'&&e.target.tagName!='SUMMARY')$('#ok').click()};
+ $('#x_top').onclick=closeDlg;$('#no').onclick=closeDlg;
+ $('#ok').onclick=()=>{const v={};fields.forEach(f=>v[f.k]=$('#f_'+f.k).value);closeDlg();ok(v)}}
+
+function confirmDlg(t,m,y){const d=$('#dlg');d.innerHTML=`<div class="dh"><h3>${t}</h3><button type="button" class="g s" id="x_top">✕</button></div><p class="s" style="font-size:13.5px">${m}</p><div class="row" style="margin-top:14px"><button type="button" class="r" id="ok">Ya, lanjutkan</button><button type="button" class="g" id="no">Batal</button></div>`;d.showModal();$('#x_top').onclick=closeDlg;$('#no').onclick=closeDlg;$('#ok').onclick=()=>{closeDlg();y()}}
+
+// Hak akses:
+// - Lantai 1 (Kasir): Input durasi/bayar ("Kirim ke Lantai 2"), terima bayar. TIDAK bisa klik Mulai timer, Tambah waktu, atau Selesai room.
+// - Lantai 2 (Petugas Room): Klik Mulai timer (setelah tamu masuk & cover mic), Tambah waktu per menit, Pindah room, Selesai & Konfirmasi bersih.
+// - Manager: Semua akses.
+const perm=()=>({
+  pay:me.role!='lantai2',
+  prep:me.role!='lantai2',
+  startTimer:me.role!='lantai1',
+  extend:me.role!='lantai1',
+  transfer:me.role!='lantai1',
+  stop:me.role!='lantai1',
+  ready:me.role!='lantai1',
+  sum:me.role=='manager'
+});
 const ROLE={manager:'Manager',lantai1:'Lantai 1 · Kasir',lantai2:'Lantai 2 · Petugas Room'};
 
 // ===== AKSI =====
 const A={
+ // Input dari room card:
+ // Jika Lantai 1 -> kirim order durasi ke Lantai 2 (status MENUNGGU MULAI, timer belum jalan)
+ // Jika Lantai 2 / Manager -> bisa langsung mulai timer (atau jika sudah diinput Lantai 1, tinggal klik Mulai Timer)
  start(id,name,after){
-  const r=rooms.find(x=>x.id==id);
+  const r=rooms.find(x=>x.id==id),P=perm();
+  const isKasirOnly=!P.startTimer;
   const roundedStart=ceil5Min(now());
-  form('Mulai '+r.name+' · Hitung '+hm(roundedStart),[
+  const title=isKasirOnly?('Input Durasi '+r.name+' (Kirim ke Lantai 2)'):('Mulai '+r.name+' · Hitung '+hm(roundedStart));
+  form(title,[
    {k:'c',l:'Nama pelanggan',v:name||''},
-   {k:'m',l:'Durasi (1–10 mnt / kelipatan 30 mnt)',o:durOpts,v:120},
+   {k:'m',l:'Durasi karaoke',o:durOpts,v:120},
+   {k:'paid',l:'Status pembayaran',o:[[1,'Sudah Bayar (Lunas)'],[0,'Bayar Nanti']],v:1},
    {k:'b',l:'Bonus 30 menit (khusus ≥ 3 jam)',o:[[0,'Tidak'],[1,'Ya']],g:1},
    {k:'l',l:'Batas pemakaian (menit)',t:'number',g:1}
   ],async v=>{
-   if(await run('start_session',{p_room:id,p_cust:v.c,p_min:+v.m,p_start_at:iso(roundedStart),p_bonus:v.b=='1',p_limit:v.l?+v.l:null},1)){
+   const fn=isKasirOnly?'prepare_session':'start_session';
+   const payload={p_room:id,p_cust:v.c,p_min:+v.m,p_paid:v.paid=='1',p_bonus:v.b=='1',p_limit:v.l?+v.l:null};
+   if(!isKasirOnly)payload.p_start_at=iso(roundedStart);
+   if(await run(fn,payload,1)){
     if(after)await run(after[0],after[1],1);
-    toast('Room dimulai · hitungan '+hm(roundedStart));
+    toast(isKasirOnly?'Terkirim ke Lantai 2 — menunggu petugas klik Mulai':'Room dimulai · hitungan '+hm(roundedStart));
    }
   });
  },
+ // Petugas Lantai 2 menekan Mulai Timer untuk room yang sudah diinput Lantai 1
+ activate(sessionId){
+  const s=Object.values(sess).find(x=>x.id==sessionId);
+  if(!s)return;
+  const r=rooms.find(x=>x.id==s.room_id);
+  const roundedStart=ceil5Min(now());
+  confirmDlg('Mulai Timer '+(r?r.name:'Room'),`Tamu sudah masuk & cover mic siap? Hitungan waktu akan dimulai pukul <b>${hm(roundedStart)}</b> selama <b>${s.paid_min+(s.bonus_min||0)} menit</b>.`,()=>run('activate_session',{p_id:sessionId}));
+ },
  next(rid,k,id){const r=rooms.find(x=>x.id==rid),n=nextFor(r).find(x=>x.k==k&&x.id==id);A.start(rid,n.name,k=='q'?['set_queue',{p_id:id,p_status:'masuk'}]:['set_booking',{p_id:id,p_status:'datang'}])},
- // REVISI 1: Petugas lantai 2 bisa tambah menit bebas (kelipatan menit) & pilih apakah bonus (error/pelanggan setia) atau berbayar
  extend(id){
   form('Tambah Waktu (Per Menit)',[
    {k:'m',l:'Tambahan menit (bebas, misal: 5, 12, 20, 30, 60)',t:'number',min:1,v:10},
@@ -333,7 +395,6 @@ const A={
    run('extend_session',{p_id:id,p_min:mins,p_bonus:v.bonus=='1'});
   });
  },
- // REVISI 6: Pindah room aktif ke room kosong lain
  transfer(id){
   const curRoom=Object.values(rooms).find(r=>sess[r.id]&&sess[r.id].id==id);
   const avail=rooms.filter(r=>r.id!=(curRoom&&curRoom.id)&&r.status=='ready'&&!sess[r.id]&&!upcomingBookLock(r));
@@ -347,7 +408,6 @@ const A={
  pay(id,t){run('set_paid',{p_id:id,p_amount:Math.round(t)})},
  bset(id,st){run('set_booking',{p_id:id,p_status:st})},
  qset(id,st){run('set_queue',{p_id:id,p_status:st})},
- // REVISI 2: Edit meja / nama / WA / catatan jika cust pindah meja atau data perlu disesuaikan
  editBooking(id){
   const b=bookings.find(x=>x.id==id);if(!b)return;
   form('Edit Booking · '+b.name,[
@@ -369,9 +429,9 @@ const A={
  async stdAll(){let n=0;for(const r of rooms){const p=stdPrice(r.name);if(p&&p!=r.price){if(await rpc('set_price',{p_room:r.id,p_price:p}))return toast('Gagal ubah harga');n++}}toast(n?n+' harga diperbarui':'Harga sudah sesuai');load()}
 };
 
-// ===== PELANGGAN BARU (form kiri, ringkasan kanan) =====
+// ===== PELANGGAN BARU (form kiri, ringkasan kanan — tanpa jumlah orang) =====
 function openCust(){const d=$('#dlg');let tomorrow=false,P=null;d.className='wide';
- d.innerHTML=`<div class="dh"><div><h3>Pelanggan Baru</h3><p class="s" style="margin:0">Isi nama (WA opsional untuk on the spot). Room dipilih otomatis yang paling cepat.</p></div><button class="g s" id="no">✕ Tutup</button></div>
+ d.innerHTML=`<div class="dh"><div><h3>Pelanggan Baru</h3><p class="s" style="margin:0">Isi nama &amp; pilihan room (WA opsional untuk on the spot).</p></div><button type="button" class="g s" id="no">✕ Tutup</button></div>
  <div class="dg"><div>
   <div class="step"><i>1</i>Data Pelanggan</div>
   <label>Nama lengkap</label><input id="c_n" autocomplete="off" placeholder="Nama pelanggan">
@@ -385,34 +445,34 @@ function openCust(){const d=$('#dlg');let tomorrow=false,P=null;d.className='wid
   </div>
   <details><summary>Tambah catatan</summary><input id="c_c" style="margin-top:8px" placeholder="Catatan (opsional)"></details>
  </div>
- <aside class="sum"><h4>Ringkasan</h4><div id="c_v" class="rs"></div><ul class="ck" id="c_k"></ul><button id="ok" style="min-height:54px;font-size:16px">Simpan</button></aside></div>`;
+ <aside class="sum"><h4>Ringkasan</h4><div id="c_v" class="rs"></div><ul class="ck" id="c_k"></ul><button type="button" id="ok" style="min-height:54px;font-size:16px">Simpan</button></aside></div>`;
  d.showModal();
  const prefVal=()=>$('#c_r').value;
  const chips=()=>{const base=wibDay0(),out=[],pr=prefVal();
   if(tomorrow)[14,16,18,19,20,21].forEach(h=>out.push(['besok '+h+'.00',base+864e5+h*36e5]));
   else{let m=Math.ceil((wibMin(now())+15)/30)*30;for(let i=0;i<8&&m<=21*60+30;i++,m+=30)out.push([String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0'),base+m*6e4])}
-  $('#c_ch').innerHTML=`<button class="g s" data-day="1">${tomorrow?'‹ Hari ini':'Besok ›'}</button>`+out.map(([l,at])=>{const f=find(PL.iv,at,DUR,pr),full=f.start>at+6e4;return `<button class="${full?'full':''}" data-v="${l}" title="${full?'Penuh, paling cepat '+hm(f.start):'Tersedia'}">${l.replace('besok ','Besok ')}</button>`}).join('')};
+  $('#c_ch').innerHTML=`<button type="button" class="g s" data-day="1">${tomorrow?'‹ Hari ini':'Besok ›'}</button>`+out.map(([l,at])=>{const f=find(PL.iv,at,DUR,pr),full=f.start>at+6e4;return `<button type="button" class="${full?'full':''}" data-v="${l}" title="${full?'Penuh, paling cepat '+hm(f.start):'Tersedia'}">${l.replace('besok ','Besok ')}</button>`}).join('')};
  const checks=()=>{const n=$('#c_n').value.trim().length>0;$('#c_k').innerHTML=`<li class="${n?'d':''}">${n?'✓':'○'} Nama pelanggan</li><li class="d">✓ No. WA opsional</li>`};
  const calc=()=>{const t=parseTime($('#c_t').value),v=$('#c_v'),ok=$('#ok'),pr=prefVal();checks();
   if(t.bad){v.className='rs x';v.innerHTML='<div class="kick">JAM TIDAK DIKENALI</div><div>Contoh: 19.30 atau jam 8 malam</div>';ok.textContent='Simpan';P=null;return}
   const isBook=!!t.at&&t.at>now()+15*6e4,pk=find(PL.iv,isBook?t.at:now(),isBook?DUR:WALKIN,pr);
   const locked=!isBook&&!!upcomingBookLock(pk.r);
-  const inst=!isBook&&!locked&&pk.start<=now()+6e4&&pk.r.status=='ready';
+  const inst=!isBook&&!locked&&pk.start<=now()+6e4&&pk.r.status=='ready'&&!sess[pk.r.id];
   P={pk,isBook,inst,locked,pref:pr};
   if(wibMin(pk.start)>=CLOSE_MIN-30&&pk.start<wibDay0()+864e5){v.className='rs x';v.innerHTML=`<div class="kick">TIDAK BISA</div><div>Paling cepat ${hm(pk.start)} — mendekati jam tutup 23.00.</div>`;P=null;ok.textContent='Tidak bisa';return}
   const late=isBook&&pk.start>t.at+6e4,e=pk.start+DUR*6e4;
   v.className='rs'+(late||(!inst&&!isBook)?' w':'');
-  v.innerHTML=inst?`<div class="kick">MULAI SEKARANG</div><div class="rn">${esc(pk.r.name)}</div><div>Kosong sekarang · est. selesai ${hm(e)}</div>`:isBook?`<div class="kick">BOOKING</div><div class="rn">${esc(pk.r.name)}</div><div>${hm(pk.start)} – ${hm(e)}${late?`<br>Jam diminta penuh, paling cepat ${hm(pk.start)}`:''}</div>`:`<div class="kick">${locked?'ROOM DIKUNCI BOOKING · ANTRE':'SEMUA ROOM TERISI · ANTRE'}</div><div class="rn">${esc(pk.r.name)}</div><div>Perkiraan ${hm(pk.start)} (±${Math.round((pk.start-now())/6e4)} menit)</div>`;
-  ok.textContent=inst?'Mulai Sekarang':isBook?'Simpan Booking':'Masuk Antrean'};
+  v.innerHTML=inst?`<div class="kick">${perm().startTimer?'MULAI SEKARANG':'INPUT DURASI UNTUK LANTAI 2'}</div><div class="rn">${esc(pk.r.name)}</div><div>Kosong sekarang · est. selesai ${hm(e)}</div>`:isBook?`<div class="kick">BOOKING</div><div class="rn">${esc(pk.r.name)}</div><div>${hm(pk.start)} – ${hm(e)}${late?`<br>Jam diminta penuh, paling cepat ${hm(pk.start)}`:''}</div>`:`<div class="kick">${locked?'ROOM DIKUNCI BOOKING · ANTRE':'SEMUA ROOM TERISI · ANTRE'}</div><div class="rn">${esc(pk.r.name)}</div><div>Perkiraan ${hm(pk.start)} (±${Math.round((pk.start-now())/6e4)} menit)</div>`;
+  ok.textContent=inst?(perm().startTimer?'Lanjut Mulai':'Pilih Durasi Jam'):isBook?'Simpan Booking':'Masuk Antrean'};
  $('#c_ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.day){tomorrow=!tomorrow;$('#c_t').value='';chips()}else if(b.dataset.v)$('#c_t').value=b.dataset.v;calc()};
  $('#c_r').addEventListener('change',()=>{chips();calc()});
  ['c_t','c_n'].forEach(i=>$('#'+i).addEventListener('input',calc));chips();calc();$('#c_n').focus();
- d.onkeydown=e=>{if(e.key=='Enter')$('#ok').click()};$('#no').onclick=()=>d.close();
+ d.onkeydown=e=>{if(e.key=='Escape')closeDlg();if(e.key=='Enter')$('#ok').click()};$('#no').onclick=closeDlg;
  $('#ok').onclick=()=>{const nm=$('#c_n').value.trim(),rawPh=$('#c_p').value.trim(),ph=fmtPhone(rawPh);
   if(!nm)return toast('Nama wajib diisi');if(rawPh&&ph.length<10)return toast('Format No. WhatsApp tidak valid');if(!P)return toast('Jam belum valid');
   const phone=ph?'0'+ph.slice(2):'';
   const {pk,isBook,inst,pref}=P,tbl=$('#c_m').value.trim(),notes=[tbl?'Meja '+tbl:'', $('#c_c').value.trim()].filter(Boolean).join(' · ');
-  d.close();
+  closeDlg();
   if(inst)return A.start(pk.r.id,nm);
   if(isBook)run('add_booking',{p_kind:'karaoke',p_name:nm,p_phone:phone,p_at:iso(pk.start),p_room:pk.r.name,p_room_pref:pref,p_notes:notes});
   else run('add_queue',{p_table:tbl||'-',p_name:nm,p_phone:phone,p_room:pk.r.name,p_est:Math.max(0,Math.round((pk.start-now())/6e4)),p_notes:notes})}}
@@ -422,12 +482,16 @@ let prevTab='room',animNext=0;
 const setTab=k=>{prevTab=tab;tab=k;animNext=1;render()};
 function stOf(r){
   const s=sess[r.id];
-  if(s){const rem=new Date(s.end_at)-now();return rem<=0?'x':rem<=3e5?'u':rem<=6e5?'w':'active'}
+  if(s){
+    if(!s.start_at)return 'prep'; // Sudah diinput durasi oleh Lantai 1, menunggu Lantai 2 klik Mulai
+    const rem=new Date(s.end_at)-now();
+    return rem<=0?'x':rem<=3e5?'u':rem<=6e5?'w':'active';
+  }
   if(r.status=='cleaning')return 'clean';
   if(upcomingBookLock(r))return 'locked';
   return 'ready';
 }
-const LBL={ready:'KOSONG · SIAP',active:'TERISI',w:'SISA 10 MENIT',u:'SISA 5 MENIT!',x:'WAKTU HABIS',clean:'DIBERSIHKAN',locked:'BOOKING DEKAT'};
+const LBL={ready:'KOSONG · SIAP',prep:'SIAP MULAI (LT 2)',active:'TERISI',w:'SISA 10 MENIT',u:'SISA 5 MENIT!',x:'WAKTU HABIS',clean:'DIBERSIHKAN',locked:'BOOKING DEKAT'};
 const numOf=n=>{const m=String(n).match(/\d+/);return m?m[0]:'★'};
 
 function tile(r,i){
@@ -435,72 +499,92 @@ function tile(r,i){
   const lk=upcomingBookLock(r);
   const nxt=lk
     ?`<div class="nx lock"><span class="nb">🔒 Terkunci untuk Booking · Jam ${hm(lk.at)}</span><div><b>${esc(lk.name||'Tanpa nama')}</b>${lk.notes?` · <small>${esc(lk.notes)}</small>`:''}</div>${waA(lk.phone,msgBook(lk.name,lk.at))}</div>`
-    :x?`<div class="nx${go?' go':''}"><span class="nb">${go?'✔ Giliran berikutnya — panggil sekarang':(x.k=='q'?'Antre':'Booking')}${nx.length>1?` · +${nx.length-1} lagi`:''}</span><div><b>${esc(x.name||'Tanpa nama')}</b> · ${x.k=='b'?'jam '+hm(x.at):'est '+hm(x.start)}</div>${waA(x.phone,x.k=='b'?msgBook(x.name,x.at):msgReady(x.name))}${go?`<button class="s k" onclick="A.next(${r.id},'${x.k}',${x.id})">Mulai untuk ${esc((x.name||'').split(' ')[0]||'pelanggan')}</button>`:''}</div>`:'';
+    :x?`<div class="nx${go?' go':''}"><span class="nb">${go?'✔ Giliran berikutnya — panggil sekarang':(x.k=='q'?'Antre':'Booking')}${nx.length>1?` · +${nx.length-1} lagi`:''}</span><div><b>${esc(x.name||'Tanpa nama')}</b> · ${x.k=='b'?'jam '+hm(x.at):'est '+hm(x.start)}</div>${waA(x.phone,x.k=='b'?msgBook(x.name,x.at):msgReady(x.name))}${go?`<button type="button" class="s k" onclick="A.next(${r.id},'${x.k}',${x.id})">${P.startTimer?'Mulai untuk':'Input Durasi'} ${esc((x.name||'').split(' ')[0]||'pelanggan')}</button>`:''}</div>`:'';
   let body;
-  if(s){
+  if(s && !s.start_at){
+    // Status PREP: Kasir Lantai 1 sudah input durasi, menunggu Lantai 2 memasukkan tamu, cover mic, & klik Mulai
+    const T=tot(s),rem=T-s.paid_amount;
+    body=`<div class="idle" style="color:var(--b1)">🎙 Siap Masuk · ${s.paid_min} mnt${s.bonus_min?` +${s.bonus_min} bonus`:''}</div>
+    <div class="ln"><b>${esc(s.customer||'Tanpa nama')}</b><span class="s">Input ${hm(s.arrived_at)}</span></div>
+    <div class="ln"><span>${rp(T)}</span>${rem<=0?'<span class="ok">LUNAS</span>':s.paid_amount>0?`<span class="part">SISA ${rp(rem)}</span>`:'<span class="no">BELUM BAYAR</span>'}</div>
+    <div class="row">
+      ${P.startTimer?`<button type="button" class="k" onclick="A.activate(${s.id})">▶ Mulai Timer (Hitung ${hm(ceil5Min(now()))})</button>`:''}
+      ${P.transfer?`<button type="button" class="g" onclick="A.transfer(${s.id})">Pindah</button>`:''}
+      ${rem>0&&P.pay?`<button type="button" class="k" onclick="A.pay(${s.id},${T})">Bayar ${rp(rem)}</button>`:''}
+      ${P.stop?`<button type="button" class="g" onclick="A.stop(${s.id})">Batal</button>`:''}
+      ${!P.startTimer?'<span class="s">Menunggu petugas Lantai 2 memasukkan tamu &amp; klik Mulai</span>':''}
+    </div>`;
+  }
+  else if(s){
     const T=tot(s),rem=T-s.paid_amount;
     body=`<div class="big" id="t${r.id}">--:--</div><div class="pb"><i id="p${r.id}"></i></div>
     <div class="ln"><b>${esc(s.customer||'Tanpa nama')}</b><span class="s">Hitung ${hm(s.start_at)} – ${hm(s.end_at)}</span></div>
     <div class="ln"><span>${rp(T)} <small>(${s.paid_min} mnt${s.bonus_min?` +${s.bonus_min} bonus`:''})</small></span>${rem<=0?'<span class="ok">LUNAS</span>':s.paid_amount>0?`<span class="part">SISA ${rp(rem)}</span>`:'<span class="no">BELUM BAYAR</span>'}</div>
     ${wibMin(s.end_at)>CLOSE_MIN?'<div class="warn">Melewati jam tutup 23.00</div>':''}${s.limit_min&&s.paid_min+(s.bonus_min||0)>s.limit_min?'<div class="warn">Melebihi batas pemakaian</div>':''}${nxt}
-    <div class="row">${P.extend?`<button class="g" onclick="A.extend(${s.id})">+ Waktu</button>`:''}<button class="g" onclick="A.transfer(${s.id})">Pindah</button>${rem>0&&P.pay?`<button class="k" onclick="A.pay(${s.id},${T})">Bayar ${rp(rem)}</button>`:''}${P.stop?`<button class="${st=='x'?'r':'g'}" onclick="A.stop(${s.id})">${st=='x'?'Selesai &amp; Bersihkan':'Selesai'}</button>`:''}${!P.extend&&!P.stop&&rem<=0?'<span class="s">Perpanjang / selesai oleh petugas lantai 2</span>':''}</div>`;
+    <div class="row">${P.extend?`<button type="button" class="g" onclick="A.extend(${s.id})">+ Waktu</button>`:''}${P.transfer?`<button type="button" class="g" onclick="A.transfer(${s.id})">Pindah</button>`:''}${rem>0&&P.pay?`<button type="button" class="k" onclick="A.pay(${s.id},${T})">Bayar ${rp(rem)}</button>`:''}${P.stop?`<button type="button" class="${st=='x'?'r':'g'}" onclick="A.stop(${s.id})">${st=='x'?'Selesai &amp; Bersihkan':'Selesai'}</button>`:''}${!P.extend&&!P.stop&&rem<=0?'<span class="s">Perpanjang / selesai oleh petugas lantai 2</span>':''}</div>`;
   }
   else if(st=='clean'){
     const ls=lastStop[r.id];
-    body=`<div class="idle">🧹 Belum dikonfirmasi bersih${ls?` <small>(${mnt(ls)} mnt)</small>`:''}</div>${nxt}<div class="row">${P.ready?`<button class="v" onclick="A.ready(${r.id})">✔ Konfirmasi Sudah Bersih</button>`:'<span class="s">Menunggu konfirmasi petugas lantai 2</span>'}</div>`;
+    body=`<div class="idle">🧹 Belum dikonfirmasi bersih${ls?` <small>(${mnt(ls)} mnt)</small>`:''}</div>${nxt}<div class="row">${P.ready?`<button type="button" class="v" onclick="A.ready(${r.id})">✔ Konfirmasi Sudah Bersih</button>`:'<span class="s">Menunggu konfirmasi petugas lantai 2</span>'}</div>`;
   }
   else if(st=='locked'){
-    body=`<div class="idle">🔒 Dipesan oleh <b>${esc(lk.name||'Pelanggan')}</b> (${hm(lk.at)})</div>${nxt}<div class="row"><button class="k" onclick="A.start(${r.id},'${esc(lk.name||'')}')">Mulai Booking Ini</button></div>`;
+    body=`<div class="idle">🔒 Dipesan oleh <b>${esc(lk.name||'Pelanggan')}</b> (${hm(lk.at)})</div>${nxt}<div class="row"><button type="button" class="k" onclick="A.start(${r.id},'${esc(lk.name||'')}')">${P.startTimer?'Mulai Booking Ini':'Input Durasi Booking'}</button></div>`;
   }
-  else body=`<div class="idle">Room kosong, siap dipakai</div>${nxt}<div class="row"><button onclick="A.start(${r.id})">Mulai</button></div>`;
+  else body=`<div class="idle">Room kosong, siap dipakai</div>${nxt}<div class="row"><button type="button" onclick="A.start(${r.id})">${P.startTimer?'Mulai':'Input Durasi'}</button></div>`;
   return `<div class="card ${st}" id="c${r.id}" data-st="${st}" style="--d:${(i||0)*55}ms"><div class="ch"><div class="nm"><span class="num">${numOf(r.name)}</span><div><h3>${esc(r.name)}</h3><small>${rp(r.price)}/jam</small></div></div><span class="pill">${LBL[st]}</span></div>${body}</div>`;
 }
 
-function callbar(){const n=now(),a=[];rooms.forEach(r=>{if(upcomingBookLock(r))return;const x=nextFor(r)[0];if(!x)return;
- if(callable(r,x))a.push(`<div class="cb go"><span style="color:#fff;font-weight:800;font-size:17px">✔ ${esc(r.name)} KOSONG — panggil ${esc(x.name)}</span><span style="color:#d1fae5">${x.k=='q'?'antre '+mnt(x.since)+' mnt':'booking '+hm(x.at)}</span>${waA(x.phone,msgReady(x.name))}<button class="s" onclick="A.next(${r.id},'${x.k}',${x.id})">Mulai</button></div>`);
+function callbar(){const n=now(),a=[],P=perm();rooms.forEach(r=>{
+ const s=sess[r.id];
+ if(s&&!s.start_at&&P.startTimer){
+  a.push(`<div class="cb go"><span style="color:#fff;font-weight:800;font-size:17px">🎙 ${esc(r.name)} SIAP MULAI — ${esc(s.customer||'Pelanggan')} (${s.paid_min} mnt)</span><button type="button" class="s" onclick="A.activate(${s.id})">▶ Mulai Timer</button></div>`);
+  return;
+ }
+ if(upcomingBookLock(r))return;const x=nextFor(r)[0];if(!x)return;
+ if(callable(r,x))a.push(`<div class="cb go"><span style="color:#fff;font-weight:800;font-size:17px">✔ ${esc(r.name)} KOSONG — panggil ${esc(x.name)}</span><span style="color:#d1fae5">${x.k=='q'?'antre '+mnt(x.since)+' mnt':'booking '+hm(x.at)}</span>${waA(x.phone,msgReady(x.name))}<button type="button" class="s" onclick="A.next(${r.id},'${x.k}',${x.id})">${P.startTimer?'Mulai':'Input Durasi'}</button></div>`);
  else if(stOf(r)=='clean'&&x.start<=n+15*6e4)a.push(`<div class="cb cl">🧹 ${esc(r.name)} masih DIBERSIHKAN — ${esc(x.name)} menunggu <span>Konfirmasi bersih jika sudah selesai</span></div>`)});
  return (unlocked?'':'<div class="cb snd">🔊 Ketuk layar sekali untuk mengaktifkan suara alarm</div>')+a.join('')}
 
 function bookingRow(b){const o=PL.out['b'+b.id],late=now()-new Date(b.at)>9e5;
  return `<div class="li"><div class="ln"><b>${esc(b.name)} · ${hm(b.at)}</b><span>${late?'<span class="bd late">TERLAMBAT</span> ':''}<span class="bd">${o?esc(o.r.name):'Room ?'}</span></span></div><div class="ln"><span class="s">${esc(b.status)}${b.notes?' · '+esc(b.notes):''}</span>${waA(b.phone,msgBook(b.name,b.at))}</div>
- <div class="acts"><button class="s g" onclick="A.editBooking(${b.id})">Edit</button>${b.status=='menunggu'?`<button class="s g" onclick="A.bset(${b.id},'dikonfirmasi')">Konfirmasi</button>`:''}<button class="s k" onclick="A.bset(${b.id},'datang')">Sudah datang</button><button class="s r" onclick="A.bset(${b.id},'batal')">Batal</button></div></div>`}
+ <div class="acts"><button type="button" class="s g" onclick="A.editBooking(${b.id})">Edit</button>${b.status=='menunggu'?`<button type="button" class="s g" onclick="A.bset(${b.id},'dikonfirmasi')">Konfirmasi</button>`:''}<button type="button" class="s k" onclick="A.bset(${b.id},'datang')">Sudah datang</button><button type="button" class="s r" onclick="A.bset(${b.id},'batal')">Batal</button></div></div>`}
 function queueRow(q){const o=PL.out['q'+q.id];
  return `<div class="li"><div class="ln"><b>${esc(q.name||'Tanpa nama')}${q.table_no&&q.table_no!='-'?' · Meja '+esc(q.table_no):''}</b><span><span class="bd">${o?esc(o.r.name)+' · '+(o.start<=now()+6e4&&o.r.status=='ready'&&!upcomingBookLock(o.r)?'SEKARANG':hm(o.start)):'Room ?'}</span></span></div><div class="ln"><span class="s">${mnt(q.since)} mnt menunggu${q.notes?' · '+esc(q.notes):''}${q.status=='dipanggil'?' · sudah dipanggil':''}</span>${waA(q.phone,msgReady(q.name))}</div>
- <div class="acts"><button class="s g" onclick="A.editQueue(${q.id})">Edit Meja</button><button class="s g" onclick="A.qset(${q.id},'dipanggil')">Panggil</button><button class="s k" onclick="A.qset(${q.id},'masuk')">Masuk room</button><button class="s r" onclick="A.qset(${q.id},'batal')">Batal</button></div></div>`}
+ <div class="acts"><button type="button" class="s g" onclick="A.editQueue(${q.id})">Edit Meja</button><button type="button" class="s g" onclick="A.qset(${q.id},'dipanggil')">Panggil</button><button type="button" class="s k" onclick="A.qset(${q.id},'masuk')">Masuk room</button><button type="button" class="s r" onclick="A.qset(${q.id},'batal')">Batal</button></div></div>`}
 
-function copyRekap(){const t=rooms.map(r=>{const s=sess[r.id];return `${r.name}: ${LBL[stOf(r)]}${s?` · ${s.customer||'-'} · s/d ${hm(s.end_at)}`:''}`}).join('\n')+`\nAntre: ${wq.length} · Booking: ${bookings.filter(actv).length}`;
+function copyRekap(){const t=rooms.map(r=>{const s=sess[r.id];return `${r.name}: ${LBL[stOf(r)]}${s?` · ${s.customer||'-'}${s.end_at?` · s/d ${hm(s.end_at)}`:' (menunggu mulai)'}`:''}`}).join('\n')+`\nAntre: ${wq.length} · Booking: ${bookings.filter(actv).length}`;
  (navigator.clipboard?navigator.clipboard.writeText('Jhonnia Karaoke & Resto — '+hm(now())+'\n'+t):Promise.reject()).then(()=>toast('Rekap disalin'),()=>toast('Gagal menyalin'))}
 function csv(){const nm=id=>(rooms.find(r=>r.id==id)||{}).name||id;
- const rows=[['Room','Pelanggan','Mulai','Selesai','Durasi (menit)','Bonus (menit)','Tagihan','Dibayar']].concat(today.map(s=>[nm(s.room_id),s.customer||'',s.start_at?hm(s.start_at):'',s.end_at?hm(s.end_at):'',s.paid_min,s.bonus_min||0,Math.round(tot(s)),s.paid_amount||0]));
+ const rows=[['Room','Pelanggan','Mulai','Selesai','Durasi (menit)','Bonus (menit)','Tagihan','Dibayar']].concat(today.map(s=>[nm(s.room_id),s.customer||'',s.start_at?hm(s.start_at):'Belum mulai',s.end_at?hm(s.end_at):'',s.paid_min,s.bonus_min||0,Math.round(tot(s)),s.paid_amount||0]));
  const b=new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rekap-'+new Date(now()+7*36e5).toISOString().slice(0,10)+'.csv';a.click()}
 const fs=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
 
 function render(){if(!me)return;build();
- const P=perm(),sts=rooms.map(stOf),act=sts.filter(s=>['active','w','u','x'].includes(s)).length,cl=sts.filter(s=>s=='clean').length,rd=sts.filter(s=>s=='ready').length;
+ const P=perm(),sts=rooms.map(stOf),act=sts.filter(s=>['prep','active','w','u','x'].includes(s)).length,cl=sts.filter(s=>s=='clean').length,rd=sts.filter(s=>s=='ready').length;
  const bk=bookings.filter(actv),late=bk.filter(b=>now()-new Date(b.at)>9e5).length;
  const unpaid=Object.values(sess).filter(s=>s.paid_amount<tot(s)-1).length,rev=today.reduce((a,x)=>a+x.price_snapshot*x.paid_min/60,0);
  const tabs=[['room','Room',0],['list','Antrean &amp; Booking',wq.length+late],...(P.sum?[['sum','Laporan',0]]:[])];
  if(!tabs.some(t=>t[0]==tab))tab='room';
  const idx=tabs.findIndex(t=>t[0]==tab),nmOf=id=>(rooms.find(r=>r.id==id)||{}).name||'-';
  let body='';
- if(tab=='room')body=`<div class="sec"><h2>Denah Room</h2><div class="leg"><span><i style="--c:var(--ok)"></i>Kosong</span><span><i style="--c:var(--b1)"></i>Terisi</span><span><i style="--c:var(--w)"></i>Sisa 10 mnt / Booking dekat</span><span><i style="--c:var(--u)"></i>Sisa 5 mnt</span><span><i style="--c:var(--x)"></i>Habis</span><span><i style="--c:var(--cl)"></i>Dibersihkan</span></div><div class="sp"></div><button class="g s" onclick="copyRekap()">Salin Rekap</button></div><div class="grid">${rooms.map(tile).join('')}</div>`;
+ if(tab=='room')body=`<div class="sec"><h2>Denah Room</h2><div class="leg"><span><i style="--c:var(--ok)"></i>Kosong</span><span><i style="--c:var(--b2)"></i>Siap Mulai (Lt 2)</span><span><i style="--c:var(--b1)"></i>Terisi</span><span><i style="--c:var(--w)"></i>Sisa 10 mnt / Booking</span><span><i style="--c:var(--u)"></i>Sisa 5 mnt</span><span><i style="--c:var(--x)"></i>Habis</span><span><i style="--c:var(--cl)"></i>Dibersihkan</span></div><div class="sp"></div><button type="button" class="g s" onclick="copyRekap()">Salin Rekap</button></div><div class="grid">${rooms.map(tile).join('')}</div>`;
  else if(tab=='list')body=`<div class="cols"><div class="box"><h2>Antrean (${wq.length})</h2>${wq.map(queueRow).join('')||'<p class="s">Tidak ada antrean</p>'}</div><div class="box"><h2>Booking (${bk.length})</h2>${bk.map(bookingRow).join('')||'<p class="s">Tidak ada booking</p>'}</div></div>`;
  else body=`<div class="stats"><div class="stat"><b>${rp(rev)}</b><span class="s">Omzet room hari ini</span></div><div class="stat"><b>${today.length}</b><span class="s">Sesi hari ini</span></div><div class="stat"><b>${unpaid}</b><span class="s">Belum lunas</span></div><div class="stat"><b>${rooms.length?Math.round(act/rooms.length*100):0}%</b><span class="s">Room terpakai</span></div></div>
-  <div class="cols"><div class="box"><h2>Harga per jam</h2><button class="g s" onclick="A.stdAll()">Terapkan harga standar</button><p class="s">Room 1,3,5,6 = Rp55.000 · Room 2,4 = Rp50.000 · VIP = Rp65.000 · Super VIP = Rp80.000</p>${rooms.map(r=>`<div class="li"><div class="ln"><span>${esc(r.name)}</span><span><b>${rp(r.price)}</b> <button class="s g" onclick="A.price(${r.id},${r.price})">Ubah</button></span></div></div>`).join('')}</div>
-  <div class="box"><h2>Riwayat hari ini <button class="g s" style="float:right" onclick="csv()">Unduh Excel (.csv)</button></h2><div class="tw"><table><tr><th>Room</th><th>Pelanggan</th><th>Jam</th><th>Tagihan</th><th>Bayar</th></tr>${[...today].filter(s=>s.start_at).sort((a,b)=>new Date(b.start_at)-new Date(a.start_at)).map(s=>`<tr><td>${esc(nmOf(s.room_id))}</td><td>${esc(s.customer||'-')}</td><td>${hm(s.start_at)}–${hm(s.end_at)}</td><td>${rp(tot(s))}</td><td>${(s.paid_amount||0)>=tot(s)-1?'<span class="ok">Lunas</span>':'<span class="no">Belum</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="s">Belum ada sesi</td></tr>'}</table></div></div></div>`;
+  <div class="cols"><div class="box"><h2>Harga per jam</h2><button type="button" class="g s" onclick="A.stdAll()">Terapkan harga standar</button><p class="s">Room 1,3,5,6 = Rp55.000 · Room 2,4 = Rp50.000 · VIP = Rp65.000 · Super VIP = Rp80.000</p>${rooms.map(r=>`<div class="li"><div class="ln"><span>${esc(r.name)}</span><span><b>${rp(r.price)}</b> <button type="button" class="s g" onclick="A.price(${r.id},${r.price})">Ubah</button></span></div></div>`).join('')}</div>
+  <div class="box"><h2>Riwayat hari ini <button type="button" class="g s" style="float:right" onclick="csv()">Unduh Excel (.csv)</button></h2><div class="tw"><table><tr><th>Room</th><th>Pelanggan</th><th>Jam</th><th>Tagihan</th><th>Bayar</th></tr>${[...today].sort((a,b)=>new Date(b.arrived_at||b.start_at)-new Date(a.arrived_at||a.start_at)).map(s=>`<tr><td>${esc(nmOf(s.room_id))}</td><td>${esc(s.customer||'-')}</td><td>${s.start_at?`${hm(s.start_at)}–${hm(s.end_at)}`:'Siap mulai'}</td><td>${rp(tot(s))}</td><td>${(s.paid_amount||0)>=tot(s)-1?'<span class="ok">Lunas</span>':'<span class="no">Belum</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="s">Belum ada sesi</td></tr>'}</table></div></div></div>`;
  const last=lastOk?new Date(lastOk).toLocaleTimeString('id-ID',{...TZ,second:'2-digit'}).replace(/:/g,'.'):'-',on=online&&navigator.onLine;
  const dt=new Date(now()).toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'});
  $('#app').innerHTML=`<nav class="nav"><div class="logo">J</div><div class="brand"><b>Jhonnia Karaoke &amp; Resto</b><small>Command Center</small></div><div class="sp"></div>
   <span class="net ${on?'':'off'}">${on?'● Online · '+last:'● OFFLINE — data mungkin tidak terbaru'}</span>
   ${DEMO?`<select style="width:auto" onchange="me.role=this.value;render()">${Object.keys(ROLE).map(x=>`<option value="${x}"${me.role==x?' selected':''}>${ROLE[x]}</option>`).join('')}</select>`:`<div class="who">${esc(me.name)}<br><small>${ROLE[me.role]||esc(me.role)}</small></div>`}
-  <button class="g" onclick="audioOn=!audioOn;unlock();render()">${audioOn?'🔊 Suara ON':'🔇 Suara OFF'}</button><button class="g fsb" onclick="fs()">⛶ Layar Penuh</button>${DEMO?'':'<button class="g" onclick="logout()">Keluar</button>'}</nav>
+  <button type="button" class="g" onclick="audioOn=!audioOn;unlock();render()">${audioOn?'🔊 Suara ON':'🔇 Suara OFF'}</button><button type="button" class="g fsb" onclick="fs()">⛶ Layar Penuh</button>${DEMO?'':'<button type="button" class="g" onclick="logout()">Keluar</button>'}</nav>
   ${DEMO?'<div class="demo">MODE DEMO — data hanya tersimpan di perangkat ini. Agar online di semua perangkat: isi <b>SB_KEY</b> di index.html lalu upload ulang.</div>':''}
   <div class="wrap">${callbar()}
   <section class="hero"><div><span class="chip">Lantai 1 &amp; 2 · Live</span><h1>Semua room,<br>satu layar.</h1><p>Pantau room, antrean dan booking secara langsung. Room dipilih otomatis yang paling cepat.</p><div class="hclock"><b class="clk"></b><span>${dt}</span></div></div>
    <div class="hs"><div class="st" style="--c:#34d399"><b>${rd}</b><span>Kosong</span></div><div class="st" style="--c:#fff"><b>${act}</b><span>Terisi</span></div><div class="st" style="--c:#c4b5fd"><b>${cl}</b><span>Dibersihkan</span></div><div class="st" style="--c:#fcd34d"><b>${wq.length}</b><span>Antre</span>${wq.length?`<br><small>terlama ${mnt(wq[0].since)} mnt</small>`:''}</div><div class="st" style="--c:#93c5fd"><b>${bk.length}</b><span>Booking</span></div></div></section>
-  <div class="tabwrap"><div class="tabs" style="--n:${tabs.length};--i:${idx}"><i class="ind"></i>${tabs.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="setTab('${t[0]}')">${t[1]}${t[2]?`<i class="bdg">${t[2]}</i>`:''}</button>`).join('')}</div></div>
+  <div class="tabwrap"><div class="tabs" style="--n:${tabs.length};--i:${idx}"><i class="ind"></i>${tabs.map(t=>`<button type="button" class="${tab==t[0]?'on':''}" onclick="setTab('${t[0]}')">${t[1]}${t[2]?`<i class="bdg">${t[2]}</i>`:''}</button>`).join('')}</div></div>
   <div class="pane${animNext?' in':''}">${body}</div></div>
-  <button class="fab" onclick="openCust()">+ Pelanggan Baru</button>
+  <button type="button" class="fab" onclick="openCust()">+ Pelanggan Baru</button>
   <footer>Powered by <b>@febrihld</b> · Jhonnia Karaoke &amp; Resto</footer>`;
  const ind=$('.ind');if(ind&&animNext&&prevTab!=tab){const pi=Math.max(0,tabs.findIndex(t=>t[0]==prevTab));ind.style.transform=`translateX(${pi*100}%)`;requestAnimationFrame(()=>requestAnimationFrame(()=>ind.style.transform=`translateX(${idx*100}%)`))}
  animNext=0;tick()}
@@ -511,7 +595,7 @@ function tick(){const n=now(),ct=new Date(n).toLocaleTimeString('id-ID',{...TZ,s
  if(!me)return;
  if(rooms.some(r=>{const e=$('#c'+r.id);return e&&e.dataset.st!=stOf(r)})){render();return}
  const P=perm();AL=[];
- rooms.forEach(r=>{const s=sess[r.id];if(!s)return;const rem=new Date(s.end_at)-n,all=new Date(s.end_at)-new Date(s.start_at),a=Math.floor(Math.abs(rem)/1000),t=$('#t'+r.id);
+ rooms.forEach(r=>{const s=sess[r.id];if(!s||!s.start_at||!s.end_at)return;const rem=new Date(s.end_at)-n,all=new Date(s.end_at)-new Date(s.start_at),a=Math.floor(Math.abs(rem)/1000),t=$('#t'+r.id);
   if(t){t.textContent=(rem<0?'+':'')+(a>=3600?Math.floor(a/3600)+':':'')+String(Math.floor(a%3600/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');$('#p'+r.id).style.width=Math.min(100,Math.max(0,100-rem/all*100))+'%'}
   const lv=rem<=0?'x':rem<=3e5?'u':rem<=6e5?'w':'';if(!lv)return;
   const key=s.id+'|'+s.end_at+'|'+lv;
@@ -520,16 +604,16 @@ function tick(){const n=now(),ct=new Date(n).toLocaleTimeString('id-ID',{...TZ,s
   if(!dism[key])AL.push({key,lv,r,s})});
  rooms.forEach(r=>{const x=nextFor(r)[0];if(callable(r,x)&&!upcomingBookLock(r)){const k='c'+r.id+x.k+x.id;if(!alerted[k]){alerted[k]=1;sound('c');speak(r.name+' kosong, panggil '+(x.name||'pelanggan'))}}});
  const sig=AL.map(a=>a.key).join();document.title=(AL.length?'('+AL.length+') ':'')+'Jhonnia Karaoke';
- if(sig!=lastSig){lastSig=sig;$('#alerts').innerHTML=AL.sort((a,b)=>'xuw'.indexOf(a.lv)-'xuw'.indexOf(b.lv)).map((a,i)=>`<div class="al ${a.lv}"><div><b>${TITLE[a.lv]}</b><br>${esc(a.r.name)} · ${esc(a.s.customer||'Tanpa nama')}</div><div class="acts">${P.extend?`<button class="s" onclick="A.extend(${a.s.id})">+ Waktu</button>`:''}${P.stop&&a.lv=='x'?`<button class="s r" onclick="A.stop(${a.s.id})">Selesai</button>`:''}<button class="s" onclick="dismiss(${i})">Tutup</button></div></div>`).join('')}
+ if(sig!=lastSig){lastSig=sig;$('#alerts').innerHTML=AL.sort((a,b)=>'xuw'.indexOf(a.lv)-'xuw'.indexOf(b.lv)).map((a,i)=>`<div class="al ${a.lv}"><div><b>${TITLE[a.lv]}</b><br>${esc(a.r.name)} · ${esc(a.s.customer||'Tanpa nama')}</div><div class="acts">${P.extend?`<button type="button" class="s" onclick="A.extend(${a.s.id})">+ Waktu</button>`:''}${P.stop&&a.lv=='x'?`<button type="button" class="s r" onclick="A.stop(${a.s.id})">Selesai</button>`:''}<button type="button" class="s" data-dism="${i}">Tutup</button></div></div>`).join('')}
 
- // REVISI 7: Pop-up notifikasi halus di pojok kanan bawah jika ada booking mendekati waktunya (≤ 30 menit)
+ // Pop-up notifikasi halus di pojok kanan bawah jika ada booking mendekati waktunya (≤ 30 menit)
  const softList=[];
  bookings.filter(actv).forEach(b=>{
   const diff=new Date(b.at).getTime()-n;
   if(diff>0&&diff<=BOOK_WARN_MS){
    const o=PL.out['b'+b.id],rName=o?o.r.name:(b.room||'Room');
    const mLeft=Math.max(1,Math.ceil(diff/60000));
-   const sk='bk|'+b.id+'|'+b.at;
+   const sk='bk_'+b.id+'_'+new Date(b.at).getTime();
    if(!bkNotif[sk]){bkNotif[sk]=1;sound('b')}
    if(!softDism[sk])softList.push({sk,name:b.name||'Pelanggan',rName,at:b.at,mLeft,notes:b.notes});
   }
@@ -537,12 +621,19 @@ function tick(){const n=now(),ct=new Date(n).toLocaleTimeString('id-ID',{...TZ,s
  const softSig=softList.map(x=>x.sk+':'+x.mLeft).join();
  if(softSig!=lastSoftSig){
   lastSoftSig=softSig;
-  $('#soft-pop').innerHTML=softList.map(x=>`<div class="spop"><div><b>⏰ Booking ${mLeftText(x.mLeft)} — ${esc(x.rName)}</b><div>Pemesan: <b>${esc(x.name)}</b> · Jam ${hm(x.at)}</div>${x.notes?`<small>${esc(x.notes)}</small>`:''}</div><button class="g" onclick="dismissSoft('${esc(x.sk)}')">✕</button></div>`).join('');
+  $('#soft-pop').innerHTML=softList.map(x=>`<div class="spop"><div><b>⏰ Booking ${x.mLeft} menit lagi — ${esc(x.rName)}</b><div>Pemesan: <b>${esc(x.name)}</b> · Jam ${hm(x.at)}</div>${x.notes?`<small>${esc(x.notes)}</small>`:''}</div><button type="button" class="g" data-soft="${x.sk}">✕</button></div>`).join('');
  }
 }
-const mLeftText=m=>m+' menit lagi';
-function dismiss(i){const a=AL[i];if(a){dism[a.key]=1;lastSig='';tick()}}
-function dismissSoft(sk){softDism[sk]=1;lastSoftSig='';tick()}
+
+// Event delegation global agar tombol tutup pop-up & backdrop dialog SELALU bisa diklik kapan saja
+document.addEventListener('click',e=>{
+ const dBtn=e.target.closest('[data-dism]');
+ if(dBtn){const a=AL[+dBtn.dataset.dism];if(a){dism[a.key]=1;lastSig='';tick()}return}
+ const sBtn=e.target.closest('[data-soft]');
+ if(sBtn){softDism[sBtn.dataset.soft]=1;lastSoftSig='';tick();return}
+ const dlg=$('#dlg');
+ if(dlg&&dlg.open&&e.target===dlg)closeDlg();
+});
 
 // ===== LOGIN, ONLINE, START =====
 function showLogin(msg,u){$('#app').innerHTML=`<div class="lw"><form class="login" id="lf" onsubmit="return false"><div class="logo" style="margin:0 auto;width:60px;height:60px;font-size:26px">J</div><h2>Jhonnia Karaoke &amp; Resto</h2><small>Masuk untuk membuka Command Center</small>
