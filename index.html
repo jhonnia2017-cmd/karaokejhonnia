@@ -118,7 +118,7 @@ input,button{touch-action:manipulation}.pw{position:relative}.pw input{padding-r
 const SB_URL='https://kcxyxiqbstqxdqxeyrcf.supabase.co';
 const SB_KEY='sb_publishable_zeMRFTh8kFx3ttA9mzCwsA_FNz-QS53'; // placeholder = mode DEMO (data lokal, hanya untuk coba)
 const DEMO=SB_KEY.includes('sb_publishable_zeMRFTh8kFx3ttA9mzCwsA_FNz-QS53')||typeof supabase==='undefined';
-const sb=DEMO?null:supabase.createClient(SB_URL,SB_KEY);
+const sb=DEMO?null:supabase.createClient(kcxyxiqbstqxdqxeyrcf,sb_publishable_zeMRFTh8kFx3ttA9mzCwsA_FNz-QS53);
 // Jika login hanya mengetik username (mis. 'manager'), isi domain email akunnya di sini, contoh: 'jhonnia.com'
 const LOGIN_DOMAIN='';
 const CLOSE_MIN=23*60,DUR=120,BUF=10,WALKIN=60; // tutup 23.00 · 1 sesi ±2 jam · jeda bersih 10 mnt
